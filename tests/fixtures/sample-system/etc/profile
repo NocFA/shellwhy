@@ -1,0 +1,5 @@
+# shellwhy fixture: system profile
+for file in /etc/profile.d/*.sh; do
+  . "$file"
+done
+

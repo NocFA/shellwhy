@@ -1,0 +1,3 @@
+# shellwhy fixture: sourced from zprofile
+export ZPROFILE_EXTRA=1
+

@@ -1,0 +1,26 @@
+Shell: zsh 5.9
+Mode: interactive login shell
+Confidence: inferred from --shell and explicit mode flags
+
+Confirmed / likely startup files:
+[inferred ] /etc/zsh/zshenv - zsh reads zshenv for every invocation
+[inferred ] /home/user/.zshenv - zsh reads $ZDOTDIR/.zshenv for every invocation
+[inferred ] /etc/zsh/zprofile - zsh login shells read zprofile before zshrc
+[inferred ] /home/user/.zprofile - zsh login shells read $ZDOTDIR/.zprofile before zshrc
+[inferred ] /etc/zsh/zshrc - zsh interactive shells read zshrc
+[inferred ] /home/user/.zshrc - zsh interactive shells read $ZDOTDIR/.zshrc
+
+Skipped / not present:
+[missing ] /home/user/.zlogin - not present; zsh login shells read $ZDOTDIR/.zlogin after zshrc
+[missing ] /home/user/.zlogout - not present; zsh may read $ZDOTDIR/.zlogout when a login shell exits, not at startup
+
+Detected shell tooling:
+[inferred ] oh-my-zsh (/home/user/.zshrc) - source "$ZSH/oh-my-zsh.sh"
+[inferred ] zinit (/home/user/.zshrc) - source "$HOME/.zinit/bin/zinit.zsh"
+[inferred ] starship (/home/user/.zshrc) - eval "$(starship init zsh)"
+[inferred ] pyenv (/home/user/.zshrc) - eval "$(pyenv init -)"
+
+Warnings:
+- .zshenv is read for every zsh invocation, including scripts; keep it minimal.
+- .profile is not read by zsh unless one of the zsh startup files explicitly sources it.
+

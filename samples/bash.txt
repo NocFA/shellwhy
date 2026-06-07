@@ -1,0 +1,24 @@
+Shell: bash 5.x
+Mode: interactive login shell
+Confidence: inferred from --shell and explicit mode flags
+
+Confirmed / likely startup files:
+[inferred ] /etc/profile - bash login shells read /etc/profile before user login files
+[inferred ] /etc/profile.d/00-fixture.sh - commonly sourced by /etc/profile on Linux distributions
+[inferred ] /home/user/.bash_profile - bash reads the first existing user login file in this order
+[inferred ] /home/user/.bashrc - source statement in /home/user/.bash_profile:3 (source ~/.bashrc)
+
+Skipped / not present:
+[skipped ] /home/user/.bash_login - skipped because /home/user/.bash_profile takes precedence
+[skipped ] /home/user/.profile - skipped because /home/user/.bash_profile takes precedence
+[missing ] /home/user/.bash_logout - not present; bash may read this when an interactive login shell exits, not at startup
+
+Detected shell tooling:
+[inferred ] starship (/home/user/.bashrc) - eval "$(starship init bash)"
+[inferred ] direnv (/home/user/.bashrc) - eval "$(direnv hook bash)"
+[inferred ] nvm (/home/user/.bashrc) - [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+
+Warnings:
+- ~/.bashrc is not automatically read by bash login shells unless a login file sources it.
+- BASH_ENV affects non-interactive bash and can surprise scripts.
+

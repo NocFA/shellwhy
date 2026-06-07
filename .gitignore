@@ -1,0 +1,4 @@
+/target/
+/.agents/
+/.segments/
+/skills-lock.json

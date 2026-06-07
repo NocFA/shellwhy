@@ -1,0 +1,3 @@
+# shellwhy fixture: global zshrc
+export GLOBAL_ZSHRC_FIXTURE=1
+

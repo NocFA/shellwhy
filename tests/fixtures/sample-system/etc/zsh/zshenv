@@ -1,0 +1,3 @@
+# shellwhy fixture: global zshenv
+export GLOBAL_ZSHENV_FIXTURE=1
+

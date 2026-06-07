@@ -1,0 +1,3 @@
+# shellwhy fixture: global zprofile
+export GLOBAL_ZPROFILE_FIXTURE=1
+

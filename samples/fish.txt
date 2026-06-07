@@ -1,0 +1,24 @@
+Shell: fish 3.x
+Mode: interactive non-login shell
+Confidence: inferred from --shell and explicit mode flags
+
+Confirmed / likely startup files:
+[inferred ] /etc/fish/conf.d/00-system.fish - fish reads system conf.d snippets during startup
+[inferred ] /etc/fish/config.fish - fish reads the system config.fish during startup when present
+[inferred ] /home/user/.config/fish/conf.d/tide.fish - fish reads user conf.d snippets before config.fish
+[inferred ] /home/user/.config/fish/config.fish - fish reads user config.fish during startup when present
+
+Possible but not proven:
+[possible ] /home/user/.config/fish/fish_plugins - fisher records plugin names here; plugins may create conf.d or function files
+
+Detected shell tooling:
+[inferred ] starship (/home/user/.config/fish/config.fish) - starship init fish | source
+[inferred ] direnv (/home/user/.config/fish/config.fish) - direnv hook fish | source
+[inferred ] fnm (/home/user/.config/fish/config.fish) - fnm env --use-on-cd | source
+[inferred ] fisher (/home/user/.config/fish/fish_plugins) - lists fish plugin jorgebucaran/fisher
+[inferred ] tide (/home/user/.config/fish/conf.d/tide.fish) - tide configure --auto
+
+Warnings:
+- fish syntax is not POSIX shell syntax; bash/zsh source rules do not apply.
+- fish function files are autoloaded on demand and are not necessarily startup files.
+

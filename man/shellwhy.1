@@ -1,0 +1,70 @@
+.TH SHELLWHY 1
+.SH NAME
+shellwhy \- explain which shell startup files control a shell session
+.SH SYNOPSIS
+.B shellwhy
+[\fB--shell\fR \fISHELL\fR]
+[\fB--login\fR|\fB--non-login\fR]
+[\fB--interactive\fR|\fB--non-interactive\fR]
+[\fB--json\fR|\fB--plain\fR]
+
+.B shellwhy trace
+[\fB--shell\fR \fISHELL\fR]
+[\fB--login\fR|\fB--non-login\fR]
+[\fB--interactive\fR|\fB--non-interactive\fR]
+
+.B shellwhy explain
+.SH DESCRIPTION
+.B shellwhy
+reports shell startup/configuration files that are inferred, observed, missing, possible, or skipped for a target shell session.
+
+Static mode does not execute user shell code. Trace mode launches a fresh shell and may run startup code.
+.SH OPTIONS
+.TP
+.B --shell \fISHELL\fR
+Target shell name or path, such as bash, zsh, or fish.
+.TP
+.B --login
+Inspect as a login shell.
+.TP
+.B --non-login
+Inspect as a non-login shell.
+.TP
+.B --interactive
+Inspect as an interactive shell.
+.TP
+.B --non-interactive
+Inspect as a non-interactive shell.
+.TP
+.B --json
+Print machine-readable JSON.
+.TP
+.B --plain
+Print tab-separated plain output.
+.TP
+.B --home \fIPATH\fR
+Override HOME for static analysis.
+.TP
+.B --system-root \fIPATH\fR
+Override the root containing etc/ for system configuration checks.
+.SH SUBCOMMANDS
+.TP
+.B trace
+Use a tracing backend, currently Linux strace, to observe files read by a fresh target shell.
+.TP
+.B explain
+Print a compact explanation of why shell startup detection is non-standard.
+.SH CONFIDENCE
+.B confirmed
+means observed by trace mode.
+.B inferred
+means derived from shell rules or safe static source parsing.
+.B possible
+means present or installed but not proven to load.
+.B missing
+means expected or possible path does not exist.
+.B skipped
+means excluded by mode or precedence.
+.B unknown
+means insufficient information.
+
